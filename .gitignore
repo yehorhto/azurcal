@@ -1,0 +1,81 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Widget Preview related
+.widget_preview/
+
+# ---- AzurCal: secrets and local files — NEVER commit these ----
+# Signing key and its passwords (keep the .jks OUTSIDE the project too)
+key.properties
+android/key.properties
+*.jks
+*.keystore
+android/app/*.jks
+# Local settings / secrets
+.env
+.env.*
+local.properties
+# A calendar link contains a secret token (data=...)
+*data=*
+*.ics
+# Built apps (upload them to GitHub Releases instead)
+*.apk
+*.aab
+# Windows / editor noise
+Thumbs.db
+desktop.ini
+.vscode/
+*.iml
+
+# Android-only app: other platform folders are not shared (Flutter can recreate them)
+/ios/
+/macos/
+/linux/
+/windows/
+/web/
+
+# Notes for the AI assistant: kept locally, not published
+CLAUDE.md
