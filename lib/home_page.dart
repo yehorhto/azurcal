@@ -13,11 +13,13 @@ import 'strings.dart';
 import 'subject_colors.dart';
 import 'theme.dart';
 import 'timetable_service.dart';
+import 'update_service.dart';
 import 'widgets/lesson_card.dart';
 import 'widgets/messages.dart';
 import 'widgets/mode_tabs.dart';
 import 'widgets/overflow_menu.dart';
 import 'widgets/source_dialog.dart';
+import 'widgets/update_dialog.dart';
 import 'widgets/week_strip.dart';
 
 /// When the app comes back to the foreground, refresh if the data is older
@@ -80,6 +82,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     appLang.addListener(_onLanguage);
     colorTick.addListener(_onLanguage);
     _init();
+    _checkUpdate();
   }
 
   void _onLanguage() {
@@ -104,6 +107,13 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     if (last == null || DateTime.now().difference(last) > kRefreshOnResumeAfter) {
       _refresh();
     }
+  }
+
+  // Asks GitHub for a newer release; silent when offline or up to date.
+  Future<void> _checkUpdate() async {
+    final info = await checkForUpdate();
+    if (info == null || !mounted) return;
+    await showUpdateDialog(context, info);
   }
 
   Future<void> _init() async {

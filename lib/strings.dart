@@ -88,6 +88,11 @@ const _fr = <String, String>{
   'errReach': 'Impossible de joindre le serveur.',
   'errNothingSaved': 'Rien n’est encore enregistré.',
   'errBadLink': 'Saisissez un lien complet (https://…) ou un code.',
+  'updateTitle': 'Mise à jour disponible',
+  'updateNow': 'Mettre à jour',
+  'updateLater': 'Plus tard',
+  'updateSkip': 'Ignorer cette version',
+  'updateNotes': 'Nouveautés',
 };
 
 const _en = <String, String>{
@@ -154,6 +159,11 @@ const _en = <String, String>{
   'errReach': "Couldn't reach the server.",
   'errNothingSaved': 'Nothing is saved yet.',
   'errBadLink': 'Enter a full link (https://…) or a code.',
+  'updateTitle': 'Update available',
+  'updateNow': 'Update',
+  'updateLater': 'Later',
+  'updateSkip': 'Skip this version',
+  'updateNotes': "What's new",
 };
 
 /// Text for [key] in the current language.
@@ -162,6 +172,11 @@ String t(String key) =>
 
 /// "3 cours" / "1 lesson" / "2 lessons".
 String countLessons(int n) => '$n ${t(n == 1 ? 'lesson' : 'lessons')}';
+
+/// "La version 1.2.0 est disponible (vous avez la 1.0.0)."
+String updateMessage(String latest, String current) => appLang.value == 'en'
+    ? 'Version $latest is available (you have $current).'
+    : 'La version $latest est disponible (vous avez la $current).';
 
 /// Message shown when the saved copy is used.
 String offlineMessage(String when) => appLang.value == 'en'
