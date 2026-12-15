@@ -39,6 +39,15 @@ List<Widget> lessonRows(List<Lesson> lessons, DateTime now) {
 
 const double _timeColumn = 54;
 
+Widget _oneLine(String text, TextStyle style) => SizedBox(
+      width: _timeColumn,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: Alignment.centerLeft,
+        child: Text(text, maxLines: 1, softWrap: false, style: style),
+      ),
+    );
+
 /// Start time at the top edge of the card, end time at the bottom edge.
 class TimeColumn extends StatelessWidget {
   final DateTime start;
@@ -57,17 +66,23 @@ class TimeColumn extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(f.format(start),
-                style: T.monoMd.copyWith(
-                  color: c.onSurface,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                )),
-            Text(f.format(end),
-                style: T.monoMd.copyWith(
-                  color: c.onSurfaceVariant,
-                  fontWeight: FontWeight.w500,
-                )),
+            // One line always: on phones with big text or a wider font the
+            // time shrinks a little instead of breaking ("08:0 / 0").
+            _oneLine(
+              f.format(start),
+              T.monoMd.copyWith(
+                color: c.onSurface,
+                fontSize: 16,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            _oneLine(
+              f.format(end),
+              T.monoMd.copyWith(
+                color: c.onSurfaceVariant,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
           ],
         ),
       ),
